@@ -3244,9 +3244,9 @@ html:has(.toc) {
 
 /* Back to top, on phones only (on wider screens the whole header stays in view). After the Nielsen
    Norman Group's guidelines for back-to-top buttons: lower right, labelled "Back to top", standing out
-   from the page, small but easy to tap, and still once shown; it appears only when it is likely to be
-   wanted (site.js: on a page longer than four screens, after two screens, when the reader heads back up)
-   and fades rather than moves. */
+   from the page, small but easy to tap, and still once shown; it fades rather than moves. It shows once
+   the reader is more than a screen down a page longer than two screens, going either way (site.js; user,
+   2 Dec. 2026: "back to top이 안보이는 것 같은데": shown only on the way back up, it went unseen). */
 .to-top {
   position: fixed;
   right: calc(var(--gutter) + env(safe-area-inset-right, 0px));
@@ -3342,7 +3342,7 @@ html:has(.toc) {
     order: 1;
     margin: 0;
     font-family: var(--serif);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.25;
     font-weight: 700;
     letter-spacing: -0.0125em;
@@ -3447,5 +3447,68 @@ html:has(.toc) {
   main .entry.has-mark.wide-mark:not(.talk) > .org-mark img {
     width: var(--wp);
     height: auto;
+  }
+}
+
+/* Phones: one type scale for every page (user, 2 Dec. 2026: "이 부분 글씨가 다소 큰거같지. 타 메뉴쪽하고도
+   비교하고 네이쳐랑도 비교해봐", then "함께 다 적용하자"). nature.com's homepage style sheet sets, at this
+   width, h2 at 20 px, h3 and card titles at 18 px, and summaries and meta at 14 px in the sans-serif.
+   Here: section headings 20 px; group headings and the About role line 18 px; titles of list items
+   (papers, talks, awards, entries) 17 px, a step under the group headings; reading paragraphs 15 px in
+   the serif with leading 1.6; meta (authors, venues, affiliations, highlights) 14 px in the sans-serif.
+   The name keeps its size. */
+@media (max-width: 600px) {
+  .section > h2,
+  html:has(.toc) .section > h2,
+  .highlights h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .pub .t,
+  .talk .t {
+    font-size: 1.0625rem;
+    line-height: 1.25;
+  }
+
+  .pub .authors,
+  .pub .venue,
+  .talk .authors,
+  .talk .venue {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .headline {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .unit {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .previously {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .bio p {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .highlights li,
+  .highlights a {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
   }
 }

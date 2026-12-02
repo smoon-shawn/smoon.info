@@ -203,17 +203,15 @@
   measure();
 })();
 
-// Back to top (phones; style.css hides it on wider screens). It appears only when it is likely to be
-// wanted: on a page longer than four screens, once the reader is more than two screens down and starts
-// back up; it goes again on the way down and near the top.
+// Back to top (phones; style.css hides it on wider screens). It shows once the reader is more than a
+// screen down a page longer than two screens, going either way, and goes again within a screen of the
+// top (user, 2 Dec. 2026: shown only on the way back up, it went unseen).
 (() => {
   "use strict";
   const btn = document.querySelector(".to-top");
   if (!btn) return;
   btn.hidden = false;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let lastY = window.scrollY;
-  let travel = 0; // distance moved in the current direction (negative: up)
   let shown = false;
   let jumping = false;
   const show = (v) => {
@@ -224,33 +222,24 @@
   const update = () => {
     const y = window.scrollY;
     const vh = window.innerHeight;
-    const dy = y - lastY;
-    lastY = y;
     if (jumping) {
       if (y <= 2) jumping = false;
       show(false);
       return;
     }
-    if (dy === 0) return;
-    travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
-    const longPage = document.documentElement.scrollHeight > 4 * vh;
-    if (!longPage || y < 2 * vh) show(false);
-    else if (travel < -24) show(true);
-    else if (travel > 24) show(false);
+    show(document.documentElement.scrollHeight > 2 * vh && y > vh);
   };
   let queued = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        update();
-      });
-    },
-    { passive: true }
-  );
+  const onScroll = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   btn.addEventListener("click", () => {
     jumping = true;
     show(false);
@@ -261,4 +250,5 @@
     const brand = document.querySelector(".brand");
     if (brand) brand.focus({ preventScroll: true });
   });
+  update();
 })();
