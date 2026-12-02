@@ -14,7 +14,7 @@
     }
   });
 
-  // Visit log (see the note in the footer): one small background request per page view to the site's
+  // Visit log: one small background request per page view to the site's
   // own logger, whose address the build puts on <html data-visit-log>. Opening the site once with
   // ?nolog=1 stops it in that browser (for the owner's own visits); ?nolog=0 starts it again.
   const logUrl = document.documentElement.dataset.visitLog;
@@ -112,33 +112,62 @@
     });
   });
 
-  // Underline the navigation link of the section being read: the last section whose top has passed a
-  // line a quarter of the way down the view, below the sticky header. Positions are measured after each
-  // scroll, so the result depends neither on the order in which the browser reports changes nor on the
-  // direction of a jump. A link that was just clicked stays underlined until its jump has finished.
+  // Keep a link in view inside a menu that scrolls sideways on narrow screens: the current tab on
+  // load, and the current part of the page as the reader moves through it.
+  const keepInView = (a) => {
+    const box = a.closest(".nav, .toc ul");
+    if (!box || box.scrollWidth <= box.clientWidth) return;
+    const ar = a.getBoundingClientRect();
+    const br = box.getBoundingClientRect();
+    if (ar.left < br.left || ar.right > br.right) {
+      box.scrollLeft += ar.left - br.left - (br.width - ar.width) / 2;
+    }
+  };
+  const pageTab = document.querySelector('.nav a[aria-current="page"]');
+  if (pageTab) keepInView(pageTab);
+
+  // Mark the menu link of the part being read: the last part whose top has passed a line a quarter of
+  // the way down the view, below the sticky bars (the header, and the page's own menu where there is
+  // one). Positions are measured after each scroll, so the result depends neither on the order in
+  // which the browser reports changes nor on the direction of a jump. A link that was just clicked
+  // stays marked until its jump has finished.
   const links = new Map(
-    Array.from(document.querySelectorAll('.nav a[href^="#"]')).map((a) => [
+    Array.from(document.querySelectorAll('.nav a[href^="#"], .toc a[href^="#"]')).map((a) => [
       decodeURIComponent(a.getAttribute("href").slice(1)),
       a,
     ])
   );
-  const sections = Array.from(document.querySelectorAll("section[id]")).filter((s) => links.has(s.id));
-  if (sections.length === 0) return;
-  const bar = document.querySelector(".site-header");
+  const targets = Array.from(links.keys())
+    .map((id) => document.getElementById(id))
+    .filter(Boolean)
+    .sort((x, y) => (x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  if (targets.length === 0) return;
+  const bars = Array.from(document.querySelectorAll(".site-header, .toc"));
+  // Above the first part of a tab page (its intro, or the presentation filter), its menu marks the
+  // first part; the one-page menu marks nothing above the first section.
+  const tocFirst = document.querySelector('.toc a[href^="#"]');
+  const firstPart = tocFirst ? decodeURIComponent(tocFirst.getAttribute("href").slice(1)) : null;
   const setActive = (id) => {
     links.forEach((a, key) => {
-      if (key === id) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
+      if (key === id) {
+        if (a.getAttribute("aria-current") !== "true") {
+          a.setAttribute("aria-current", "true");
+          keepInView(a);
+        }
+      } else {
+        a.removeAttribute("aria-current");
+      }
     });
   };
   const measure = () => {
-    const top = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+    const top = Math.max(0, ...bars.map((b) => b.getBoundingClientRect().bottom));
     const line = top + (window.innerHeight - top) * 0.25;
     let current = null;
-    sections.forEach((s) => {
-      if (s.getBoundingClientRect().top <= line) current = s.id;
+    targets.forEach((t) => {
+      // Skip parts hidden by the presentation filter.
+      if (t.getClientRects().length && t.getBoundingClientRect().top <= line) current = t.id;
     });
-    setActive(current);
+    setActive(current || firstPart);
   };
   let held = false;
   let holdTimer = 0;
@@ -172,4 +201,64 @@
   window.addEventListener("resize", onScroll);
   window.addEventListener("load", onScroll);
   measure();
+})();
+
+// Back to top (phones; style.css hides it on wider screens). It appears only when it is likely to be
+// wanted: on a page longer than four screens, once the reader is more than two screens down and starts
+// back up; it goes again on the way down and near the top.
+(() => {
+  "use strict";
+  const btn = document.querySelector(".to-top");
+  if (!btn) return;
+  btn.hidden = false;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let lastY = window.scrollY;
+  let travel = 0; // distance moved in the current direction (negative: up)
+  let shown = false;
+  let jumping = false;
+  const show = (v) => {
+    if (v === shown) return;
+    shown = v;
+    btn.classList.toggle("shown", v);
+  };
+  const update = () => {
+    const y = window.scrollY;
+    const vh = window.innerHeight;
+    const dy = y - lastY;
+    lastY = y;
+    if (jumping) {
+      if (y <= 2) jumping = false;
+      show(false);
+      return;
+    }
+    if (dy === 0) return;
+    travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
+    const longPage = document.documentElement.scrollHeight > 4 * vh;
+    if (!longPage || y < 2 * vh) show(false);
+    else if (travel < -24) show(true);
+    else if (travel > 24) show(false);
+  };
+  let queued = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    },
+    { passive: true }
+  );
+  btn.addEventListener("click", () => {
+    jumping = true;
+    show(false);
+    window.setTimeout(() => {
+      jumping = false;
+    }, 2000);
+    window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+    const brand = document.querySelector(".brand");
+    if (brand) brand.focus({ preventScroll: true });
+  });
 })();

@@ -1,6 +1,10 @@
 /* www.smoon.info
-   Type: Helvetica, else Arial, the sans-serif face Nature asks for in figure lettering.
-   Arimo (metric-compatible with Arial) downloads only on devices that have neither.
+   Type (as set by the later "Nature-style interface" rules, which override the first tokens below):
+   headings and reading text in Smoon Serif (see the note at its @font-face rules), with Source Serif 4
+   for Greek letters only; the menus, labels, dates and captions in the system sans-serif, in
+   nature.com's order (-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, ...), with Arimo
+   (metric-compatible with Arial) downloaded only on devices that have none of those. Fig. 1 and the
+   maps keep their sans-serif lettering.
    Accent: #003875, sampled from the business card. */
 
 @font-face {
@@ -52,6 +56,113 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Text serif: Smoon Serif, PT Serif (SIL Open Font License; fonts/OFL-SmoonSerif.txt) with each glyph
+   changed toward the proportions of Harding, the typeface of nature.com, as measured in the user's
+   captures of nature.com articles (2 Dec. 2026): letter widths, spacing, word space, heights and
+   italic slant; x-height 0.57 em. Greek letters, which PT Serif does not have, come from Source Serif 4
+   (fonts/OFL-SourceSerif4.txt). */
+
+@font-face {
+  font-family: "Smoon Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/smoon-serif-latin-ext-regular.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Smoon Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/smoon-serif-latin-regular.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Smoon Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/smoon-serif-latin-ext-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Smoon Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/smoon-serif-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Smoon Serif";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/smoon-serif-latin-ext-bold.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Smoon Serif";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/smoon-serif-latin-bold.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Smoon Serif";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/smoon-serif-latin-ext-bolditalic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Smoon Serif";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/smoon-serif-latin-bolditalic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* The name in the header, where nature.com has the journal's name: Smoon Serif bold made 4.7 % narrower,
+   as the Nature Communications wordmark measures against Harding's bold text (fontfit/classes.py). */
+@font-face {
+  font-family: "Smoon Serif Wordmark";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/smoon-serif-wordmark-latin-bold.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("fonts/source-serif-4-greek-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("fonts/source-serif-4-greek-opsz-italic.woff2") format("woff2");
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+
 :root {
   --paper: #ffffff;
   --ink: #13213c;
@@ -62,6 +173,7 @@
   --tint: #dae4f1;
   --barrier: #eef1f5;
   --sans: "Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;
+  --serif: "Source Serif 4", Palatino, "Palatino Linotype", Georgia, serif;
   --measure: 38rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --header-h: 3.75rem;
@@ -89,7 +201,8 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
   font-size: 1.0625rem;
   line-height: 1.6;
   font-kerning: normal;
@@ -171,12 +284,41 @@ sub {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: -0.01em;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
+}
+
+/* The crescent moon (the surname Moon) right after "Moon", in the header and in the page title, without
+   the favicon's tile (user, 2 Dec. 2026). It is a background image, so copying the name copies the name
+   only. */
+.brand::after,
+.moon::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.3em;
+  background: url("moon.svg") no-repeat center / contain;
+}
+
+.brand::after {
+  flex: none;
+}
+
+.moon {
+  white-space: nowrap;
+}
+
+.moon::after {
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.22em;
 }
 
 .nav {
@@ -630,8 +772,16 @@ h3 {
 
 .collab-list .logo {
   display: block;
+  width: var(--w, auto);
   max-width: 100%;
   height: auto;
+}
+
+/* Phones: two columns, so every logo is scaled by the same factor to keep their relative sizes. */
+@media (max-width: 600px) {
+  .collab-list .logo {
+    width: calc(var(--w, 100%) * 0.72);
+  }
 }
 
 .collab-name {
@@ -803,7 +953,7 @@ h3 {
 
 /* Research network (Fig. 2) */
 
-#network .section-body,
+#collaborations .section-body,
 #capabilities .section-body {
   max-width: 56rem;
 }
@@ -2094,4 +2244,1208 @@ a.xref:hover {
 /* Keep each square marker on the centre of its first line at the smaller size. */
 .details li::before {
   top: calc(0.775em - 2.5px);
+}
+
+/* Papers under review: a small outlined badge in place of the journal name (user, 2 Dec. 2026). */
+.venue .status {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--navy);
+}
+
+/* Narrow screens (user, 2 Dec. 2026): a small portrait beside the name, then the research summary,
+   links and highlights, with the "Previously" line below them. Wide screens are unchanged. */
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name photo"
+      "unit unit"
+      "bio bio"
+      "links links"
+      "hl hl"
+      "prev prev";
+    gap: 0 1.25rem;
+  }
+
+  .hero-text {
+    display: contents;
+  }
+
+  .hero-name {
+    grid-area: name;
+    align-self: center;
+  }
+
+  /* The name keeps to two lines beside the portrait: "(Shawn) Moon" and the crescent after it are
+     about 6.9 em wide in Source Serif 4 bold (7.3 leaves room for rounding), and on phones the column beside the portrait is the
+     view width less 9.25rem (two 1.25rem gutters, the 5.5rem portrait and the 1.25rem gap). */
+  .hero h1 {
+    font-size: min(clamp(2.25rem, 4.4vw, 3.25rem), calc((100vw - 9.25rem) / 7.3));
+  }
+
+  .portrait {
+    grid-area: photo;
+    width: 5.5rem;
+  }
+
+  .unit {
+    grid-area: unit;
+    margin-top: 0.9rem;
+  }
+
+  .bio {
+    grid-area: bio;
+  }
+
+  .contact {
+    grid-area: links;
+  }
+
+  .highlights {
+    grid-area: hl;
+    margin-top: 1.75rem;
+  }
+
+  .previously {
+    grid-area: prev;
+    margin-top: 1.75rem;
+  }
+}
+
+/* Tab version (2 Dec. 2026): the tab of the page being read is marked like the section links of
+   the one-page version; a page heading that only repeats the tab name is kept for screen readers. */
+.nav a[aria-current="page"] {
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Each tab's menu of its parts, kept under the header while reading (user, 2 Dec. 2026: "floating으로
+   ... collaboration 갔다가도 다시 바로 올라올 수 있게"); the part being read is filled in. */
+:root {
+  --toc-h: 3.1rem;
+}
+
+.toc {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc ul {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--toc-h);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toc ul::-webkit-scrollbar {
+  display: none;
+}
+
+.toc li {
+  flex: none;
+}
+
+.toc a {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.toc a:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.toc a:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+}
+
+.toc a[aria-current="true"] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--paper);
+}
+
+/* Jumps and the sticky section headings clear both bars. */
+html:has(.toc) {
+  scroll-padding-top: calc(var(--header-h) + var(--toc-h) + 1rem);
+}
+
+html:has(.toc) .section > h2 {
+  top: calc(var(--header-h) + var(--toc-h) + 1.5rem);
+}
+
+.subpage main > .wrap > .section:first-child {
+  border-top: 0;
+}
+
+@media (max-width: 600px) {
+  .toc ul {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}
+
+@media print {
+  .toc {
+    display: none;
+  }
+}
+
+/* Tab version: the five tabs are the main way around, so on wider screens they read a step larger
+   than the old section menu (whose body has no class). */
+@media (min-width: 601px) {
+  .home .nav ul,
+  .subpage .nav ul {
+    gap: 1.5rem;
+  }
+
+  .home .nav a,
+  .subpage .nav a {
+    font-size: 0.9375rem;
+  }
+}
+
+/* Institution and journal logos at the top right of the Education, Positions and peer-review entries
+   (user, 2 Dec. 2026: the small framed tiles read as too small; "오른쪽에 그냥 크게 확", then "크기를 좀
+   더 키우던지 뭔가 좋은 방법을 찾아봐"): no frame, each logo in a box at the top of its entry.
+   The box starts where the capitals of the entry's first line start (user: the EPFL and TU Dresden
+   logos sat slightly above their entries), so --cap-top is the distance from the top of a body-size
+   line to the top of its capitals: half the leading plus the font's ascent above the cap height. */
+:root {
+  --cap-top: 0.42em;
+}
+
+.entry.has-mark {
+  grid-template-columns: 10rem minmax(0, 1fr) 7rem;
+  grid-template-areas: "when what mark";
+  column-gap: 1.75rem;
+}
+
+.entry.has-mark > .when {
+  grid-area: when;
+}
+
+.entry.has-mark > .what {
+  grid-area: what;
+}
+
+.entry.has-mark > .org-mark {
+  grid-area: mark;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  width: 7rem;
+  height: 6rem;
+  margin-top: var(--cap-top);
+}
+
+/* The box has a fixed size, so each logo fits inside it whatever its shape. */
+.org-mark img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+/* EPFL's logo is a wordmark with no symbol: a wider, lower box. */
+.entry.has-mark:has(> .org-mark.wordmark) {
+  grid-template-columns: 10rem minmax(0, 1fr) 9rem;
+}
+
+.entry.has-mark > .org-mark.wordmark {
+  width: 9rem;
+  height: 3rem;
+}
+
+/* Journals: each logo at its own set size (build.py JOURNAL_MARKS), in a column as wide as the logo. */
+.entry.has-mark.wide-mark {
+  grid-template-columns: 10rem minmax(0, 1fr) auto;
+}
+
+.entry.has-mark.wide-mark > .org-mark {
+  width: auto;
+  height: auto;
+}
+
+.entry.has-mark.wide-mark > .org-mark img {
+  width: var(--w);
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+
+/* Wide screens: a journal logo is centred on its entry's text (user, 2 Dec. 2026: the
+   logos' heights did not line up with the text). The logo box takes no height of its own, so the row
+   keeps the height of the text and the logo extends equally above and below the text's middle; the
+   entries get more room above and below for it. */
+@media (min-width: 601px) {
+  .entry.has-mark.wide-mark {
+    padding-block: 1.5rem;
+  }
+
+  .entry.has-mark.wide-mark > .org-mark {
+    align-self: center;
+    align-items: center;
+    height: 0;
+    margin-top: 0;
+  }
+
+  /* Each wordmark's two lines sit level with the entry's two lines (build.py JOURNAL_MARKS). */
+  .entry.has-mark.wide-mark > .org-mark img {
+    transform: translateY(var(--dy, 0px));
+  }
+}
+
+.org-mark.bleed img {
+  border-radius: 4px;
+}
+
+/* Phones (user, 2 Dec. 2026: "기간을 타이틀 아래쪽으로", the logo "정확히 오른쪽 위로"): the title
+   comes first and the dates and place under it, with the logo at the top right beside them, its top
+   at the title's capitals and its right edge on the text's right edge. The detail lines under them
+   run the full width. The logo spans the title and date rows. */
+@media (max-width: 600px) {
+  .entry.has-mark,
+  .entry.has-mark.wide-mark,
+  .entry.has-mark:has(> .org-mark.wordmark) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: none;
+    column-gap: 1rem;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .entry.has-mark > .what {
+    display: contents;
+  }
+
+  .entry.has-mark > .what > :first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .entry.has-mark > .when {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 0.2rem;
+  }
+
+  .entry.has-mark > .what > :not(:first-child) {
+    grid-column: 1 / -1;
+  }
+
+  .entry.has-mark > .when .sub {
+    display: block;
+    margin: 0.05rem 0 0;
+  }
+
+  .entry.has-mark > .org-mark,
+  .entry.has-mark > .org-mark.wordmark,
+  .entry.has-mark.wide-mark > .org-mark {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: var(--cap-top) 0 0;
+  }
+
+  .entry.has-mark > .org-mark img {
+    width: auto;
+    height: 3rem;
+    max-width: 4rem;
+    max-height: none;
+  }
+
+  .entry.has-mark > .org-mark.wordmark img {
+    width: 5.25rem;
+    height: auto;
+    max-width: none;
+  }
+
+  /* The MRS letters are wider than they are tall: set by width, so the box has no empty band above. */
+  .entry.has-mark > .org-mark.lettermark img {
+    width: 4rem;
+    height: auto;
+  }
+
+  .entry.has-mark.wide-mark > .org-mark img {
+    width: var(--wp);
+    height: auto;
+    max-width: none;
+  }
+
+  /* No lone word (such as the "A" of "Engineering: A") on the last line beside a logo. */
+  .entry.has-mark > .what > p:first-child {
+    text-wrap: pretty;
+  }
+}
+
+/* Interface in the sans-serif, as on nature.com: the header and page menus, dates and places, chips and
+   tags, the contact row, the affiliation captions, badges, and the footer. */
+.skip,
+.site-header,
+.toc,
+.site-footer,
+.when,
+.chip,
+.topic-filter,
+.outcomes,
+.contact,
+.affiliations,
+.cap li,
+.fac-list,
+.cap-tools,
+.venue .status,
+.panel-title,
+.kw,
+.legend {
+  font-family: var(--sans);
+}
+
+/* Journal abbreviations in the outcome chips: the full name shows on hover, without the dotted line. */
+.outcomes abbr {
+  text-decoration: none;
+}
+
+/* ==========================================================================================================
+   Nature-style interface (user, 2 Dec. 2026: "네이쳐느낌의 UI 조정까지 진행해서 최종본 줘. 뭐 딱 네이쳐
+   들어가면 있는 그 느낌"). Values from the nature.com pages the user saved (Nature Communications,
+   Nature Photonics, Communications Physics; grade-c and homepage style sheets) and from the user's
+   captures of nature.com articles: text #222, secondary text #626262, rules #d5d5d5, links #069; the
+   system sans-serif of nature.com for the interface; section headings set in the text serif, bold,
+   between a 5 px black rule above and a 1 px black rule below; a rule in the journal's colour under
+   the menu (here the site's navy); body text 1.125rem with line height 1.76; list items divided by
+   1 px grey rules; buttons with square corners.
+   ========================================================================================================== */
+:root {
+  --ink: #222;
+  --ink-2: #222;
+  --muted: #626262;
+  --rule: #d5d5d5;
+  --link: #069;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Arimo, sans-serif;
+  --serif: "Smoon Serif", "Source Serif 4", Georgia, serif;
+  --measure: 40rem;
+  --cap-top: 0.34em;      /* measured again for Smoon Serif (cv_work/align_check.py) */
+}
+
+body {
+  font-size: 1.125rem;
+  line-height: 1.76;
+  color: var(--ink);
+}
+
+a {
+  color: var(--link);
+}
+
+a.org-link,
+a.xref {
+  text-decoration-color: rgba(0, 102, 153, 0.38);
+}
+
+:focus-visible {
+  outline-color: var(--link);
+}
+
+/* Header: the name in the text serif, as the journal names are on nature.com; the menu in the bold
+   sans-serif; a navy rule under it. */
+.site-header {
+  border-bottom: 4px solid var(--navy);
+}
+
+.brand {
+  font-family: "Smoon Serif Wordmark", var(--serif);
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+}
+
+.nav a,
+.home .nav a,
+.subpage .nav a {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.nav a:hover {
+  color: var(--link);
+}
+
+.nav a[aria-current="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--navy);
+}
+
+/* On-page menu (Education, Positions, ...): plain bold links, the current one underlined in navy. */
+.toc a {
+  padding: 0.35rem 0.1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.toc ul {
+  gap: 1.6rem;
+}
+
+.toc a:hover {
+  color: var(--link);
+  border-bottom-color: transparent;
+}
+
+.toc a[aria-current="true"] {
+  background: none;
+  color: var(--ink);
+  border-bottom-color: var(--navy);
+}
+
+/* Section headings across the page, between a heavy and a hairline rule; the section's content under
+   the heading instead of beside it. */
+.section {
+  display: block;
+  padding-block: 3rem 1rem;
+  border-top: 0;
+}
+
+.section > h2,
+html:has(.toc) .section > h2 {
+  position: static;
+  margin: 0 0 1.75rem;
+  padding: 0.5rem 0;
+  border-top: 5px solid #000;
+  border-bottom: 1px solid #000;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  letter-spacing: -0.008em;   /* nature.com h2-h6: -0.1875px */
+}
+
+.section-body {
+  max-width: none;
+}
+
+h3 {
+  margin: 2.75rem 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+/* Entries: the dates and places in the sans-serif, items divided by grey rules as in nature.com lists */
+.entry {
+  padding-block: 1.25rem;
+}
+
+@media (min-width: 601px) {
+  .entry {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+}
+
+.entries > li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.when {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (min-width: 601px) {
+  .when {
+    padding-top: 0.3rem;
+  }
+}
+
+.what {
+  max-width: 46rem;
+}
+
+.details li::before {
+  background: var(--ink);
+}
+
+/* Publications: titles in the bold serif, authors and venue in the sans-serif as in nature.com lists */
+.pubs > li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.pub {
+  padding-block: 1.25rem;
+  max-width: 52rem;
+}
+
+.pub .t {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.authors,
+.venue,
+.doi,
+.note {
+  font-family: var(--sans);
+}
+
+.authors {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.authors .me {
+  color: var(--ink);
+}
+
+.venue {
+  font-size: 0.9375rem;
+}
+
+/* Buttons: square corners; outlined in the link colour, filled when chosen */
+.chip {
+  border-radius: 2px;
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.chip .n {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.chip:hover {
+  border-color: var(--link);
+  background: #ebf6ff;
+  color: var(--link);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--link);
+  background: var(--link);
+  color: #fff;
+}
+
+/* Footer: dark, as on nature.com */
+.site-footer {
+  margin-top: 3rem;
+  border-top: 0;
+  background: #222;
+  color: #d5d5d5;
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+/* Titles set as nature.com sets its article titles, 0.0125 em tighter than text (measured in the user's
+   captures of two titles against the body text, fontfit/classes.py). */
+.missing h1 {
+  letter-spacing: -0.0125em;
+}
+
+/* The name, wherever it stands as the site's name (the header and the title of the home page), in the
+   same lettering as a proper name, like the journal's name on nature.com: the wordmark bold, 4.7 %
+   narrower and 0.035 em tighter (user, 2 Dec. 2026: "Seunghwan (Shawn) Moon은 전부 헤더 저널명처럼
+   되어있는거지? 고유명사처럼"). */
+.hero h1 {
+  font-family: "Smoon Serif Wordmark", var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.headline {
+  font-size: 1.375rem;
+}
+
+.unit {
+  font-size: 1.125rem;
+}
+
+.previously {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.bio {
+  line-height: 1.76;
+}
+
+.highlights h2,
+.affiliations h2 {
+  padding-top: 0.45rem;
+  border-top: 3px solid #000;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+.affiliations {
+  border-top: 0;
+}
+
+.aff-name {
+  color: var(--ink);
+}
+
+/* The name keeps to two lines beside the portrait on narrow screens: "(Shawn) Moon" with the crescent is
+   about 7.3 em wide in the wordmark lettering at its tracking (7.6 leaves room for rounding). */
+@media (max-width: 880px) {
+  .hero h1 {
+    font-size: min(clamp(2.25rem, 4.4vw, 3.25rem), calc((100vw - 9.25rem) / 7.6));
+  }
+}
+
+/* Lines set in the sans-serif inside serif text keep a tighter line height. */
+.authors,
+.venue,
+.doi,
+.note,
+.previously {
+  line-height: 1.5;
+}
+
+/* Status and type labels (Under review, Invited talk): square corners, as nature.com's labels. */
+.badge,
+.status,
+.venue .status {
+  border-radius: 2px;
+}
+
+/* Headings inside sections in black, as on nature.com; the navy stays for icons and drawings. Tags and
+   cards on a neutral grey. */
+.theme-group.main,
+.cap h4 {
+  color: var(--ink);
+}
+
+.cap-area > h3 {
+  border-bottom: 1px solid #000;
+}
+
+.cap li,
+.cap li:first-child,
+.fac-list li,
+.outcomes a {
+  border-radius: 2px;
+  background: #eee;
+}
+
+/* Entries with and without a logo keep one date column, so their text starts at the same place. */
+@media (min-width: 601px) {
+  .entry.has-mark {
+    grid-template-columns: 11rem minmax(0, 1fr) 7rem;
+    column-gap: 2rem;
+  }
+
+  .entry.has-mark:has(> .org-mark.wordmark) {
+    grid-template-columns: 11rem minmax(0, 1fr) 9rem;
+  }
+
+  .entry.has-mark.wide-mark {
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+  }
+}
+
+/* Phones keep the smaller body size they had (user, 2 Dec. 2026: the phone layout felt crowded). */
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+  }
+}
+
+/* Tablets and small laptops: the bolder menu no longer fits beside the name, so it takes its own row
+   under the name, as on phones. */
+@media (min-width: 601px) and (max-width: 1000px) {
+  :root {
+    --header-h: 5.75rem;
+  }
+
+  .site-header .wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding-top: 0.7rem;
+  }
+
+  .nav {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}
+
+/* The on-page menu sticks under the header's 4 px rule, and jumps clear both. */
+.toc {
+  top: calc(var(--header-h) + 4px);
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 4px + 1rem);
+}
+
+html:has(.toc) {
+  scroll-padding-top: calc(var(--header-h) + 4px + var(--toc-h) + 1rem);
+}
+
+/* Phones set the text at 1rem, so the capitals start a little lower in the line (cv_work/align_check.py). */
+@media (max-width: 600px) {
+  :root {
+    --cap-top: 0.37em;
+  }
+}
+
+/* Tracking as on nature.com (its style sheets): headings h2-h6 -0.1875px, titles of list items (cards)
+   -0.3px. Body text, captions and the bold standfirst use the font's own spacing: measured against the
+   captures they differ from Harding by less than 0.002 em (fontfit/classes.py). */
+h3 {
+  letter-spacing: -0.008em;
+}
+
+.pub .t,
+.talk .t {
+  letter-spacing: -0.01875rem;
+}
+
+/* Header as on nature.com (user, 2 Dec. 2026: "메뉴 모양이나 이런것도 적절히 반영한거지?"): the name on
+   its own row, where the journal's name is; under a thin grey line, the menu on a second row, its items
+   in the bold sans-serif and underlined; the current page without the underline, as nature.com shows
+   the current page in its breadcrumb trail; the navy rule under the menu. The header stays at the top
+   of the page instead of following the scroll, as on nature.com; a page's own menu (Education,
+   Positions, ...) follows the scroll, as nature.com's title bar does. */
+:root {
+  --brand-row: 3.75rem;
+  --nav-row: 3.1rem;
+}
+
+.site-header {
+  position: static;
+  background: linear-gradient(#dadada, #dadada) 0 var(--brand-row) / 100% 1px no-repeat, var(--paper);
+}
+
+.site-header .wrap,
+.home .site-header .wrap,
+.subpage .site-header .wrap {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 0;
+  padding-top: 0;
+}
+
+.brand {
+  align-self: flex-start;
+  height: var(--brand-row);
+}
+
+.nav {
+  height: var(--nav-row);
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+
+.nav ul,
+.home .nav ul,
+.subpage .nav ul {
+  height: 100%;
+  align-items: center;
+  gap: 1.9rem;
+}
+
+.nav a,
+.home .nav a,
+.subpage .nav a {
+  padding-block: 0.2rem;
+  border-bottom: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.nav a:hover {
+  color: var(--link);
+  text-decoration-thickness: 2px;
+}
+
+.nav a[aria-current="page"],
+.nav a[aria-current="true"] {
+  color: var(--ink);
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+.toc {
+  top: 0;
+}
+
+html {
+  scroll-padding-top: 1rem;
+}
+
+html:has(.toc) {
+  scroll-padding-top: calc(var(--toc-h) + 1rem);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --brand-row: 3.25rem;
+    --nav-row: 2.9rem;
+  }
+
+  .nav ul,
+  .home .nav ul,
+  .subpage .nav ul {
+    gap: 1.4rem;
+  }
+
+  .nav a,
+  .home .nav a,
+  .subpage .nav a {
+    font-size: 0.9375rem;
+  }
+}
+
+/* The header name in lower case, as nature.com writes its journal's name in its header wordmark (user,
+   2 Dec. 2026: option 3, "seunghwan moon"). Only the display changes; the text keeps its capitals. */
+.brand {
+  text-transform: lowercase;
+}
+
+/* The current page in the menu: navy text over a navy tab that stands on the header's navy rule; the
+   current part in a page's menu: navy text over its navy bar (user, 2 Dec. 2026: "선택되면 뭔가
+   선택되었다는 느낌이 약하다", then option S3, "S3이 더 낫다"). The other items keep nature.com's bold
+   underlined links. Each menu item fills the height of the menu row, so the tab, drawn at the item's
+   foot, meets the rule; the text stays centred in the row as before. */
+.nav ul,
+.home .nav ul,
+.subpage .nav ul {
+  align-items: stretch;
+}
+
+.nav li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav a[aria-current="page"],
+.nav a[aria-current="true"],
+.nav a[aria-current="page"]:hover,
+.nav a[aria-current="true"]:hover {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.nav a[aria-current="page"]::after,
+.nav a[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: var(--navy);
+}
+
+.toc a[aria-current="true"] {
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+}
+
+/* Presentations: the topic buttons are the page's first control. While "All" is chosen the status line
+   is empty and takes no room, so Selected follows the buttons closely. */
+.topic-status:empty {
+  min-height: 0;
+  margin-top: 0;
+}
+
+/* The header stays on screen (user, 2 Dec. 2026: "하위 메뉴 선택하면 위쪽 상위 메뉴랑 seunghwan moon은
+   안보이는데 이거 보이게 고정할까", then "모바일 디자인은 나도 A가 좋은 것 같다"). PC and tablet (option B):
+   the name, the menu and a page's own menu all stay. Phones (option A): the name scrolls away and the
+   menu row stays with the page's menu under it. Jumps to a part of a page land below whatever stays. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.toc {
+  top: calc(var(--brand-row) + var(--nav-row) + 4px);
+}
+
+html {
+  scroll-padding-top: calc(var(--brand-row) + var(--nav-row) + 4px + 1rem);
+}
+
+html:has(.toc) {
+  scroll-padding-top: calc(var(--brand-row) + var(--nav-row) + 4px + var(--toc-h) + 1rem);
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    top: calc(var(--brand-row) * -1);
+  }
+
+  .toc {
+    top: calc(var(--nav-row) + 4px);
+  }
+
+  html {
+    scroll-padding-top: calc(var(--nav-row) + 4px + 1rem);
+  }
+
+  html:has(.toc) {
+    scroll-padding-top: calc(var(--nav-row) + 4px + var(--toc-h) + 1rem);
+  }
+}
+
+/* Back to top, on phones only (on wider screens the whole header stays in view). After the Nielsen
+   Norman Group's guidelines for back-to-top buttons: lower right, labelled "Back to top", standing out
+   from the page, small but easy to tap, and still once shown; it appears only when it is likely to be
+   wanted (site.js: on a page longer than four screens, after two screens, when the reader heads back up)
+   and fades rather than moves. */
+.to-top {
+  position: fixed;
+  right: calc(var(--gutter) + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 2px 8px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+}
+
+.to-top.shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s ease;
+}
+
+.to-top .ci-top {
+  width: 0.75em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.to-top:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .to-top:not([hidden]) {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top,
+  .to-top.shown {
+    transition: none;
+  }
+}
+
+@media print {
+  .to-top {
+    display: none !important;
+  }
+}
+
+/* Phones: entries in nature.com's card pattern (user, 2 Dec. 2026: the phone pages read heavy, "글이 꽉꽉
+   차보이네"; the mock-up was approved, "모바일 적용해 훨씬 낫다"). Values from nature.com's homepage
+   stylesheet: a 16 px page gutter (.u-container); card titles in the serif, bold, 18 px at this width with
+   leading 1.2 (.c-card__title); summaries and meta in the sans-serif at 14 px with leading 1.4
+   (.c-card__summary, .c-meta), meta items divided by a 1 px #d5d5d5 rule (.c-meta__item); list items
+   16 px apart (.app-article-list-row__item). Order in an entry: the title (the role, degree or title
+   line), with the logo beside it where there is one; the rest of the heading and the lines that go with
+   it; the dates and place; then the details, links and news. Talks keep their own layout. */
+@media (max-width: 600px) {
+  :root {
+    --gutter: 1rem;
+  }
+
+  main .entry:not(.talk) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-block: 1rem;
+  }
+
+  main .entry:not(.talk) > .what,
+  main .entry:not(.talk) > .what > p.head {
+    display: contents;
+  }
+
+  main .entry:not(.talk) > .what > * {
+    order: 5;
+  }
+
+  main .entry:not(.talk) > .what > p.head > .title,
+  main .entry:not(.talk) > .what > p.title {
+    order: 1;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.0125em;
+  }
+
+  main .entry:not(.talk) > .what > p.head > .sep {
+    display: none;
+  }
+
+  main .entry:not(.talk) > .what > p.head > .rest,
+  main .entry:not(.talk) > .what > p:not(.title):not(.head):not(.news):not(.links) {
+    order: 3;
+    margin: 0.35rem 0 0;
+  }
+
+  main .entry:not(.talk) > .what > p.head > .rest,
+  main .entry:not(.talk) > .what > p:not(.title):not(.head),
+  main .entry:not(.talk) > .what > ul,
+  main .entry:not(.talk) > .what > ul li {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  main .entry:not(.talk) > .when {
+    order: 4;
+    margin: 0.4rem 0 0;
+    padding-top: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  main .entry:not(.talk) > .when .sub {
+    display: inline;
+    margin: 0 0 0 0.45rem;
+    padding-left: 0.45rem;
+    border-left: 1px solid #d5d5d5;
+  }
+
+  main .entry:not(.talk) > .what > ul,
+  main .entry:not(.talk) > .what > p.news,
+  main .entry:not(.talk) > .what > p.links {
+    margin: 0.5rem 0 0;
+  }
+
+  main .entry:not(.talk) > .what > ul li + li {
+    margin-top: 0.25rem;
+  }
+
+  main .entry:not(.talk) .what .org-link {
+    text-decoration-color: rgba(0, 102, 153, 0.35);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* With a logo: the title and the logo share the first line, the logo at the right; every other part
+     takes a line of its own. */
+  main .entry.has-mark:not(.talk) {
+    flex-flow: row wrap;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+
+  main .entry.has-mark:not(.talk) > .what > * {
+    flex: 0 0 100%;
+  }
+
+  main .entry.has-mark:not(.talk) > .what > p.head > .title,
+  main .entry.has-mark:not(.talk) > .what > p.title {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  main .entry.has-mark:not(.talk) > .what > p.head > .rest,
+  main .entry.has-mark:not(.talk) > .when {
+    flex: 0 0 100%;
+  }
+
+  main .entry.has-mark:not(.talk) > .org-mark,
+  main .entry.has-mark:not(.talk) > .org-mark.wordmark,
+  main .entry.has-mark.wide-mark:not(.talk) > .org-mark {
+    order: 2;
+    flex: none;
+    align-self: center;
+    margin: 0;
+  }
+
+  main .entry.has-mark:not(.talk) > .org-mark img {
+    height: 2.25rem;
+  }
+
+  main .entry.has-mark:not(.talk) > .org-mark.wordmark img {
+    width: 4.25rem;
+    height: auto;
+  }
+
+  main .entry.has-mark:not(.talk) > .org-mark.lettermark img {
+    width: 3.5rem;
+    height: auto;
+  }
+
+  main .entry.has-mark.wide-mark:not(.talk) > .org-mark img {
+    width: var(--wp);
+    height: auto;
+  }
 }
