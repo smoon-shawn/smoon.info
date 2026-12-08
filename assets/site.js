@@ -252,3 +252,63 @@
   });
   update();
 })();
+
+// X timeline beside Fig. 1 (wide screens only; style.css hides the box below 1024 px). X's script is
+// fetched only once the box is shown and near the screen, so phones and tablets make no request to X.
+// dnt: X does not use the timeline or this page for personalized suggestions and ads. If X's script is
+// blocked or the timeline does not come, the box keeps its heading and the link to the profile.
+(() => {
+  "use strict";
+  const box = document.querySelector(".xfeed");
+  if (!box || !("IntersectionObserver" in window)) return;
+  const frame = box.querySelector(".xfeed-frame");
+  let started = false;
+  let settled = false;
+  const finish = (el) => {
+    if (el) {
+      settled = true;
+      box.classList.remove("is-loading", "is-failed");
+      box.classList.add("is-ready");
+    } else if (!settled) {
+      settled = true;
+      box.classList.remove("is-loading");
+      box.classList.add("is-failed");
+    }
+  };
+  const render = () => {
+    const w = window.twttr && window.twttr.widgets;
+    if (!w || typeof w.createTimeline !== "function") {
+      finish(null);
+      return;
+    }
+    w.createTimeline({ sourceType: "profile", screenName: box.dataset.x }, frame, {
+      height: 375, // ends level with the Fig. 1 caption from 1280 px up
+      chrome: "noheader nofooter noborders transparent",
+      dnt: true,
+    }).then(finish, () => finish(null));
+  };
+  const start = () => {
+    started = true;
+    box.classList.add("is-loading");
+    window.setTimeout(() => finish(null), 15000);
+    const s = document.createElement("script");
+    s.src = "https://platform.twitter.com/widgets.js";
+    s.async = true;
+    s.charset = "utf-8";
+    s.onload = () => {
+      if (window.twttr && typeof window.twttr.ready === "function") window.twttr.ready(render);
+      else render();
+    };
+    s.onerror = () => finish(null);
+    document.head.append(s);
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (started || !entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      start();
+    },
+    { rootMargin: "600px 0px" }
+  );
+  io.observe(box);
+})();
