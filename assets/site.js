@@ -262,35 +262,54 @@
   const box = document.querySelector(".xfeed");
   if (!box || !("IntersectionObserver" in window)) return;
   const frame = box.querySelector(".xfeed-frame");
+  // ?xdebug=1 writes under the box why X's posts did or did not come (8 Dec. 2026: X cannot be reached from
+  // where the site is built, so this is how a visit tells what happened). Visitors never see it.
+  const debug = /(?:^|[?&])xdebug=1(?:&|$)/.test(window.location.search);
+  let note = null;
+  const say = (msg) => {
+    if (!debug) return;
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "xfeed-debug";
+      box.append(note);
+    }
+    note.textContent = "X: " + msg;
+  };
   let started = false;
   let settled = false;
-  const finish = (el) => {
+  const finish = (el, why) => {
     if (el) {
       settled = true;
       box.classList.remove("is-loading", "is-failed");
       box.classList.add("is-ready");
+      say("posts loaded");
     } else if (!settled) {
       settled = true;
       box.classList.remove("is-loading");
       box.classList.add("is-failed");
+      say(why);
     }
   };
   const render = () => {
     const w = window.twttr && window.twttr.widgets;
     if (!w || typeof w.createTimeline !== "function") {
-      finish(null);
+      finish(null, "X's script loaded without its widget functions");
       return;
     }
     w.createTimeline({ sourceType: "profile", screenName: box.dataset.x }, frame, {
       height: 375, // ends level with the Fig. 1 caption from 1280 px up
       chrome: "noheader nofooter noborders transparent",
       dnt: true,
-    }).then(finish, () => finish(null));
+    }).then(
+      (el) => finish(el, "X answered with no timeline (protected or empty account, or X refused this browser)"),
+      () => finish(null, "X's widget reported an error")
+    );
   };
   const start = () => {
     started = true;
     box.classList.add("is-loading");
-    window.setTimeout(() => finish(null), 15000);
+    say("loading");
+    window.setTimeout(() => finish(null, "no answer from X within 15 s"), 15000);
     const s = document.createElement("script");
     s.src = "https://platform.twitter.com/widgets.js";
     s.async = true;
@@ -299,7 +318,7 @@
       if (window.twttr && typeof window.twttr.ready === "function") window.twttr.ready(render);
       else render();
     };
-    s.onerror = () => finish(null);
+    s.onerror = () => finish(null, "X's script was blocked or did not load (private window, blocker or network)");
     document.head.append(s);
   };
   const io = new IntersectionObserver(

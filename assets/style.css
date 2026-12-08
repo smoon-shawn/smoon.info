@@ -3570,6 +3570,14 @@ html:has(.toc) {
   display: block;
 }
 
+.xfeed-debug {
+  margin: 0.6rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 .xfeed-link {
   display: inline-flex;
   align-items: center;
